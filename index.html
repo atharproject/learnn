@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>learn2Earn | Integrated Career & Education</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font for Apple-like typography --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for an "Apple-like" minimalist aesthetic */
+        :root {
+            --color-primary: #1E40AF; /* Deep Blue: Platform, Stability, Core Learning */
+            --color-secondary-accent: #48BB78; /* Vibrant Green: Growth, Earning, Opportunity */
+            --color-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        html, body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Card Hover Effect */
+        .card-hover {
+            transition: all 0.3s ease;
+            box-shadow: var(--color-shadow);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom Scrollbar (optional aesthetic touch) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+        /* Custom Modal Styling (to replace alert()) */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 12px;
+            max-width: 400px; text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: scale(0.95); animation: scaleUp 0.2s forwards;
+        }
+        @keyframes scaleUp {
+            to { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Custom Modal Structure --><div id="customModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle" class="text-xl font-bold mb-3 text-gray-800"></h3>
+            <p id="modalContent" class="text-gray-600 mb-5"></p>
+            <button onclick="closeModal()" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition">Close</button>
+        </div>
+    </div>
+
+    <!-- HEADER & NAVIGATION --><header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="logo">
+                <!-- Text Logo with brand colors -->
+                <span class="text-2xl font-black tracking-tight text-gray-900">
+                    <span class="text-[var(--color-primary)]">learn</span>
+                    <span class="text-[var(--color-secondary-accent)]">2Earn</span>
+                </span>
+            </div>
+            <!-- Desktop Nav --><nav class="hidden md:flex space-x-8">
+                <a href="#resources" class="text-gray-600 hover:text-[var(--color-primary)] font-medium transition">Resources</a>
+                <a href="#training" class="text-gray-600 hover:text-[var(--color-primary)] font-medium transition">Training</a>
+                <a href="#jobs" class="text-gray-600 hover:text-[var(--color-primary)] font-medium transition">Jobs</a>
+                <a href="#community" class="text-gray-600 hover:text-[var(--color-primary)] font-medium transition">Community</a>
+            </nav>
+            <div class="hidden md:block">
+                <button onclick="simulateRegistration('Login')" class="text-gray-600 font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition">Login</button>
+                <button onclick="simulateRegistration('Registration')" class="bg-[var(--color-primary)] text-white px-5 py-2 rounded-xl font-semibold hover:bg-[#153488] transition card-hover">
+                    Start for Free
+                </button>
+            </div>
+            <!-- Mobile Menu Button --><button class="md:hidden text-gray-800 p-2 rounded-lg hover:bg-gray-100" onclick="toggleMobileNav()">
+                <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Nav Menu (Hidden by default) --><div id="mobileNav" class="md:hidden hidden bg-white border-b border-gray-100 pb-2">
+            <a href="#resources" class="block px-4 py-2 text-gray-600 hover:bg-gray-50" onclick="toggleMobileNav()">Resources</a>
+            <a href="#training" class="block px-4 py-2 text-gray-600 hover:bg-gray-50" onclick="toggleMobileNav()">Training</a>
+            <a href="#jobs" class="block px-4 py-2 text-gray-600 hover:bg-gray-50" onclick="toggleMobileNav()">Jobs</a>
+            <a href="#community" class="block px-4 py-2 text-gray-600 hover:bg-gray-50" onclick="toggleMobileNav()">Community</a>
+            <button onclick="simulateRegistration('Login'); toggleMobileNav();" class="w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 transition">Login</button>
+            <button onclick="simulateRegistration('Registration'); toggleMobileNav();" class="w-full bg-[var(--color-primary)] text-white px-4 py-2 mt-2 rounded-lg font-semibold hover:bg-[#153488] transition">Start for Free</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION --><section id="hero" class="py-24 md:py-36 text-center bg-white">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 leading-tight">
+                    <span class="text-[var(--color-primary)]">learn2Earn:</span> Unlock Your Next Career.
+                </h1>
+                <p class="mt-6 text-xl text-gray-500 max-w-2xl mx-auto">
+                    Integrated education, personalized support, and direct connections to the job market—all in one elegant platform.
+                </p>
+                <div class="mt-10">
+                    <button onclick="simulateRegistration('Registration')" class="bg-[var(--color-primary)] text-white px-10 py-4 text-lg rounded-2xl font-bold hover:bg-[#153488] transition card-hover">
+                        Start Your Free Journey
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CORE FUNCTIONAL SECTIONS --><section id="features" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">The learn2Earn Experience</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 1. EDUCATIONAL RESOURCES PLATFORM (Primary/Learn Color: Blue) --><div id="resources" class="p-6 bg-white rounded-2xl card-hover flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-3xl font-light text-[var(--color-primary)]">📚</span>
+                            <h3 class="text-xl font-semibold mt-2 text-gray-800">Educational Resources</h3>
+                            <p class="text-gray-500 mt-2">Access hundreds of courses, videos, and e-books. Self-paced learning for every stage.</p>
+                        </div>
+                        <button onclick="loadResource('Data Science Essentials')" class="text-[var(--color-primary)] font-medium self-start mt-4 hover:underline">
+                            View Top Courses &rarr;
+                        </button>
+                    </div>
+
+                    <!-- 2. VOCATIONAL TRAINING PLATFORM (Secondary/Earn Color: Green) --><div id="training" class="p-6 bg-white rounded-2xl card-hover flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-3xl font-light text-[var(--color-secondary-accent)]">🛠️</span>
+                            <h3 class="text-xl font-semibold mt-2 text-gray-800">Vocational Training Programs</h3>
+                            <p class="text-gray-500 mt-2">Certified bootcamps in tech, business, and health sciences. Skill up and get certified.</p>
+                        </div>
+                        <button onclick="loadResource('UX/UI Bootcamp')" class="text-[var(--color-secondary-accent)] font-medium self-start mt-4 hover:underline">
+                            Explore Certifications &rarr;
+                        </button>
+                    </div>
+
+                    <!-- 3. EMPLOYMENT PLATFORM (Secondary/Earn Color: Green) --><div id="jobs" class="p-6 bg-white rounded-2xl card-hover flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-3xl font-light text-[var(--color-secondary-accent)]">💼</span>
+                            <h3 class="text-xl font-semibold mt-2 text-gray-800">Direct Employment Link</h3>
+                            <p class="text-gray-500 mt-2">Smart matching connecting your completed skills profile directly to actively hiring companies.</p>
+                        </div>
+                        <button onclick="loadResource('Job Match Algorithm')" class="text-[var(--color-secondary-accent)] font-medium self-start mt-4 hover:underline">
+                            See 1,500+ Open Roles &rarr;
+                        </button>
+                    </div>
+
+                    <!-- 4. CAREER DEVELOPMENT TOOLS (Neutral/Yellow, keeping yellow-500 for variety) --><div id="tools" class="p-6 bg-white rounded-2xl card-hover flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-3xl font-light text-yellow-500">💡</span>
+                            <h3 class="text-xl font-semibold mt-2 text-gray-800">Career Development Tools</h3>
+                            <p class="text-gray-500 mt-2">Personalized skills tests and 1:1 career counseling to align your path with market needs.</p>
+                        </div>
+                        <button onclick="toggleToolDetails('Skills Assessment')" class="text-yellow-500 font-medium self-start mt-4 hover:underline">
+                            Take Free Assessment &rarr;
+                        </button>
+                    </div>
+
+                    <!-- 5. VIRTUAL COMMUNITY --><div id="community" class="p-6 bg-white rounded-2xl card-hover flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-3xl font-light text-purple-500">🌐</span>
+                            <h3 class="text-xl font-semibold mt-2 text-gray-800">Virtual Community Hub</h3>
+                            <p class="text-gray-500 mt-2">Engage with peers and mentors. Share advice, collaborate on projects, and expand your network.</p>
+                        </div>
+                        <button onclick="loadResource('Community Forum')" class="text-purple-500 font-medium self-start mt-4 hover:underline">
+                            Join the Conversation &rarr;
+                        </button>
+                    </div>
+                    
+                     <!-- 6. PERSONALIZED SUPPORT --><div id="support" class="p-6 bg-white rounded-2xl card-hover flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-3xl font-light text-pink-500">✨</span>
+                            <h3 class="text-xl font-semibold mt-2 text-gray-800">Personalized Support</h3>
+                            <p class="text-gray-500 mt-2">AI-driven pathfinding adjusts recommendations based on your unique progress and feedback.</p>
+                        </div>
+                        <button onclick="toggleToolDetails('Support Chat')" class="text-pink-500 font-medium self-start mt-4 hover:underline">
+                            Chat with an Advisor &rarr;
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD PREVIEW (Demonstrates structure and data handling) --><section id="dashboard-preview" class="py-20 bg-gray-100 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">The User Dashboard (Conceptual View)</h2>
+                
+                <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-2xl">
+                    <div class="lg:grid lg:grid-cols-4">
+                        <!-- Left Sidebar --><div class="bg-gray-50 p-6 border-r border-gray-200 lg:col-span-1">
+                            <div class="mb-8">
+                                <p class="text-sm text-gray-500">Current User ID:</p>
+                                <p id="userIdDisplay" class="text-lg font-mono text-gray-800 truncate">a1b2c3d4e5f6g7h8i9j0</p>
+                            </div>
+                            <nav class="space-y-3">
+                                <a href="#" class="flex items-center space-x-2 p-3 bg-blue-50 text-blue-700 font-semibold rounded-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a href="#" class="flex items-center space-x-2 p-3 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.204 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.832 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.832 5 16.5 5S19.832 5.477 21 6.253v13C19.832 18.477 18.168 18 16.5 18s-3.332.477-4.5 1.253"></path></svg>
+                                    <span>My Learning</span>
+                                </a>
+                                <a href="#" class="flex items-center space-x-2 p-3 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"></path></svg>
+                                    <span>Job Tracker</span>
+                                </a>
+                            </nav>
+                        </div>
+                        
+                        <!-- Main Dashboard Content --><div class="lg:col-span-3 p-6 space-y-6">
+                            <h3 class="text-2xl font-semibold text-gray-800">Hello, Aspiring Pro!</h3>
+                            
+                            <!-- Progress Bar --><div class="bg-blue-50 p-4 rounded-xl flex items-center justify-between">
+                                <p class="text-blue-700 font-medium">Your Profile is 75% Complete.</p>
+                                <div class="w-1/2 bg-blue-200 rounded-full h-2.5">
+                                    <div class="bg-[var(--color-primary)] h-2.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Personalized Recommendations Widget --><div class="grid md:grid-cols-2 gap-6">
+                                <div class="p-5 bg-white rounded-xl border border-gray-200 card-hover">
+                                    <p class="text-lg font-semibold text-gray-700 mb-2">Recommended Course</p>
+                                    <p class="text-sm text-gray-500 mb-4">Based on your stated goal: **FinTech Analyst**</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-blue-600 font-medium">Blockchain Fundamentals 101</span>
+                                        <button onclick="loadResource('Enrollment Page')" class="text-white bg-blue-500 px-3 py-1 text-sm rounded-lg hover:bg-blue-600 transition">Enroll</button>
+                                    </div>
+                                </div>
+                                <div class="p-5 bg-white rounded-xl border border-gray-200 card-hover">
+                                    <p class="text-lg font-semibold text-gray-700 mb-2">Top Job Match</p>
+                                    <p class="text-sm text-gray-500 mb-4">Matches your **Data Visualization** skills.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-red-600 font-medium">Junior Data Scientist - [City Name]</span>
+                                        <button onclick="loadResource('Application Page')" class="text-white bg-red-500 px-3 py-1 text-sm rounded-lg hover:bg-red-600 transition">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Community Feed Simulation --><div class="p-5 bg-white rounded-xl border border-gray-200">
+                                <p class="text-lg font-semibold text-gray-700 mb-4">Latest Community Discussions</p>
+                                <div class="space-y-3 text-sm">
+                                    <div class="border-b pb-2">
+                                        <span class="font-medium text-purple-600">JaneDoe:</span> Any tips for the Google interview process?
+                                        <button onclick="loadResource('Community Thread')" class="text-xs text-blue-500 ml-2 hover:underline">(Read 12 Comments)</button>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium text-purple-600">DevKing:</span> Just completed the React course! Feeling confident!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- FOOTER --><footer class="bg-gray-900 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <!-- Footer title uses primary color -->
+                    <h4 class="text-xl font-bold mb-4 text-[var(--color-primary)]">learn2Earn</h4>
+                    <p class="text-gray-400 text-sm">Connecting aspirations with opportunities through integrated learning and career support.</p>
+                </div>
+                <div>
+                    <h5 class="text-lg font-semibold mb-3">Sitemap</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#resources" class="hover:text-white transition">Resources</a></li>
+                        <li><a href="#jobs" class="hover:text-white transition">Job Market</a></li>
+                        <li><a href="#community" class="hover:text-white transition">Community</a></li>
+                        <li><a href="#tools" class="hover:text-white transition">Career Tools</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-semibold mb-3">Legal</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition">Trust & Safety</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-semibold mb-3">Contact</h5>
+                    <p class="text-sm text-gray-400">Email: support@learn2earn.io</p>
+                    <p class="text-sm text-gray-400 mt-1">123 Career Blvd, Success City</p>
+                </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-gray-800 text-center">
+                <p class="text-sm text-gray-500">&copy; 2025 learn2Earn. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTION --><script>
+        // --- Custom Modal Functions (Replaces alert/confirm) ---
+        function openModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').textContent = content;
+            document.getElementById('customModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+
+        // --- Core Platform Functions ---
+
+        /**
+         * Simulates the registration or login process.
+         * @param {string} action - 'Registration' or 'Login'
+         */
+        function simulateRegistration(action) {
+            openModal(
+                `${action} Simulated`,
+                `Thank you for starting your ${action.toLowerCase()} process! In a live app, this would redirect you to a secure form. Loading the dashboard... (Check the console for action log).`
+            );
+            console.log(`Action: ${action} initiated. Redirecting to form/dashboard...`);
+            
+            // In a real app, this would be a fetch() call to the backend.
+            setTimeout(() => {
+                console.log("Mock: Authentication successful. User session started.");
+            }, 1500);
+        }
+
+        /**
+         * Simulates loading a specific resource (course, job, community page).
+         * @param {string} resourceName - The name of the resource clicked.
+         */
+        function loadResource(resourceName) {
+            const message = `You have requested to view: "${resourceName}". A real application would now fetch the full content and load the dedicated page.`;
+            openModal("Resource Loaded", message);
+            console.log(`Resource Access: Attempting to load ${resourceName}.`);
+        }
+
+        /**
+         * Simulates interacting with a Career Development Tool.
+         * @param {string} toolName - The name of the tool/chat clicked.
+         */
+        function toggleToolDetails(toolName) {
+            let message;
+            if (toolName === 'Skills Assessment') {
+                message = "The Skills Assessment module is now open. This tool identifies your skill gaps against your career goal and tailors course recommendations.";
+            } else if (toolName === 'Support Chat') {
+                message = "Welcome to the personalized support chat. An advisor is connecting you with resources based on your recent activity.";
+            } else {
+                 message = `You engaged with the ${toolName} feature. This is where your personalized journey happens!`;
+            }
+            openModal("Tool Interaction", message);
+            console.log(`Tool Interaction: ${toolName} activated.`);
+        }
+
+        // --- Mobile Navigation Toggle ---
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobileNav');
+            const menuIcon = document.getElementById('menuIcon');
+            const closeIcon = document.getElementById('closeIcon');
+            
+            if (nav.classList.contains('hidden')) {
+                nav.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                nav.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+        
+        // Mock User ID Generation for Dashboard Display
+        document.addEventListener('DOMContentLoaded', () => {
+            const userId = 'user-' + Math.random().toString(36).substring(2, 10);
+            const userIdElement = document.getElementById('userIdDisplay');
+            if (userIdElement) {
+                userIdElement.textContent = userId;
+            }
+            console.log(`App Initialized. Mock User ID: ${userId}`);
+        });
+
+    </script>
+</body>
+</html>
